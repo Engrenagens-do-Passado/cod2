@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../demake-harness/src/HelenginePlay/HelenginePlay.props" />
+  <PropertyGroup>
+    <PlatformTarget>x64</PlatformTarget>
+    <HelEngineDir Condition="'$(HelEngineDir)' == ''">$(MSBuildThisFileDirectory)../../../helworks/helengine/engine</HelEngineDir>
+    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts/**;private/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../MoscowTraining.cs;../RussianCampaign.cs;../CampaignChecks.cs" />
+    <Compile Include="$(HelEngineDir)/helengine.editor/build/headless/*.cs" Link="Headless/%(Filename)%(Extension)" />
+    <Compile Include="../../helengine.plugins/helengine.gui2d.runtime/GuiCanvas.cs;../../helengine.plugins/helengine.gui2d.runtime/GuiScene.cs" Link="Engine/Gui/%(Filename)%(Extension)" />
+    <Compile Include="../../demake-harness/src/HelenginePlay/Gui/DiagnosticFace.cs" Link="HelenginePlay/Gui/DiagnosticFace.cs" />
+  </ItemGroup>
+</Project>
